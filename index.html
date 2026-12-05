@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DevForge – Zero to Interview-Ready</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f6;--sf:#fff;--ink:#14213d;--mu:#5d6b88;--bd:#d5dbe8;--ac:#2d5bff;--on:#fff;--ok:#138a4b;--er:#c62d3f;--ed:#f7f9fc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1320;--sf:#161d2f;--ink:#e6eaf5;--mu:#93a0bf;--bd:#2a3350;--ac:#7c9bff;--on:#0e1320;--ok:#4ade80;--er:#ff7a88;--ed:#0f1526;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Space Grotesk',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+header{background:var(--sf);border-bottom:1px solid var(--bd);display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;padding:.6rem .75rem}
+.brand{font-weight:700;font-size:1.15rem;margin-right:auto}
+.status{display:flex;align-items:center;gap:.5rem;font-size:.8rem}
+.meter{width:72px;height:8px;border-radius:4px;background:var(--bd);overflow:hidden}
+.meter div{height:100%;width:0;background:var(--ok);transition:width .3s}
+.tabs{display:flex;gap:.35rem;overflow-x:auto;width:100%;scrollbar-width:none;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.chip{white-space:nowrap;padding:.35rem .85rem;border:1px solid var(--bd);border-radius:999px;background:transparent;font-size:.9rem}
+.tabs button[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:700}
+.btn,.btn2,.menu{padding:.5rem .95rem;border-radius:.4rem;border:1px solid var(--bd);background:transparent;min-height:40px}
+.btn{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:700}
+.link{background:none;border:0;color:var(--ac);text-decoration:underline;padding:0}
+.layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr)}
+aside{position:fixed;top:0;bottom:0;left:0;width:min(86vw,320px);transform:translateX(-104%);transition:transform .2s;background:var(--sf);border-right:1px solid var(--bd);overflow:auto;padding:1rem;z-index:30;-webkit-overflow-scrolling:touch}
+aside.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.35)}
+.sideh{font-weight:700;margin-bottom:.5rem}
+.grp{margin:.9rem 0 .3rem;font-size:.82rem;color:var(--mu);font-weight:700}
+.it{display:block;width:100%;text-align:left;padding:.45rem .6rem;border-radius:.35rem;border:0;background:none;font-size:.92rem;min-height:36px}
+.it:hover{background:var(--bg)}
+.it.on{background:var(--bg);box-shadow:inset 3px 0 var(--ac);font-weight:700}
+.lock{color:var(--mu);cursor:default}
+main{overflow:auto;min-width:0;padding:1rem;-webkit-overflow-scrolling:touch}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:1.5rem;line-height:1.2;margin:.25rem 0 .5rem}
+h3{font-size:1rem;margin:1rem 0 .25rem}
+.lead{max-width:68ch;margin:.25rem 0 1rem;color:var(--ink)}
+.mu{color:var(--mu)}.sm{font-size:.85rem}.xs{font-size:.75rem}
+.ok{color:var(--ok)}.er{color:var(--er)}
+.mono,code,pre,textarea{font-family:'JetBrains Mono',ui-monospace,monospace}
+.grow{flex:1}
+.hidden{display:none!important}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.75rem}
+.ed{display:block;width:100%;min-height:40vh;resize:vertical;background:var(--ed);color:var(--ink);border:1px solid var(--bd);border-radius:.5rem;padding:12px 14px;font-size:16px;line-height:1.6;white-space:pre;overflow:auto;tab-size:2}
+#hint{margin-top:.6rem;font-size:.92rem}
+#out{margin-top:1rem}
+.verdict{font-weight:700;margin-bottom:.5rem}
+.case{background:var(--sf);border:1px solid var(--bd);border-radius:.4rem;padding:.5rem .7rem;margin:.4rem 0;font-size:.85rem;overflow-x:auto}
+pre{background:var(--sf);border:1px solid var(--bd);border-radius:.4rem;padding:.7rem;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:.88em}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:.5rem;padding:.7rem .9rem;margin:.6rem 0}
+.card summary{cursor:pointer;font-weight:700;line-height:1.4}
+.card>*:not(summary){max-width:68ch}
+.q{margin:.45rem 0 .45rem 0}.q summary{cursor:pointer}
+.q p{margin:.35rem 0 .2rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.lens{background:var(--sf);border:1px solid var(--bd);border-radius:.5rem;padding:.7rem .9rem;max-width:68ch;margin:.6rem 0;font-size:.95rem}
+.tag{font-size:.72rem;font-weight:400;color:var(--mu);border:1px solid var(--bd);border-radius:999px;padding:0 .5rem;margin-left:.3rem;white-space:nowrap}
+.chk{display:flex;gap:.5rem;align-items:center;margin-top:.5rem;font-size:.9rem;min-height:32px}
+.stage{margin:.5rem 0}
+.stage .row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:.5rem}
+
+body[data-view]:not([data-view="practice"]) aside,body[data-view]:not([data-view="practice"]) .menu{display:none!important}
+body[data-view]:not([data-view="practice"]) .layout{grid-template-columns:minmax(0,1fr)!important}
+.subtabs{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0 .8rem}
+.subtabs button{padding:.3rem .8rem;border:1px solid var(--bd);border-radius:999px;background:transparent;font-size:.88rem;min-height:34px}
+.subtabs button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:700}
+.opt{display:block;width:100%;text-align:left;margin:.35rem 0;padding:.55rem .75rem;border:1px solid var(--bd);border-radius:.4rem;background:var(--sf);color:var(--ink);min-height:40px}
+.opt:disabled{opacity:1}
+.opt.right{border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.wrong{border-color:var(--er);color:var(--er)}
+.why{font-size:.9rem;color:var(--mu);margin:.3rem 0 .4rem}
+.mockbox{display:block;width:100%;min-height:9rem;margin-top:.5rem;background:var(--ed);color:var(--ink);border:1px solid var(--bd);border-radius:.5rem;padding:10px 12px;font:inherit;font-size:16px;resize:vertical}
+@media (min-width:640px){
+ main{padding:1.25rem}
+ .ed{font-size:14px}
+ .meter{width:96px}
+}
+@media (min-width:768px){
+ .menu{display:none}
+ header{flex-wrap:nowrap}
+ .tabs{width:auto;overflow:visible;margin-left:1rem}
+ .brand{margin-right:0}
+ .status{margin-left:auto}
+ .layout{grid-template-columns:240px minmax(0,1fr)}
+ aside{position:static;transform:none;width:auto;box-shadow:none;z-index:auto;overflow:auto;border-right:1px solid var(--bd);background:var(--sf)}
+}
+@media (min-width:1024px){
+ .layout{grid-template-columns:280px minmax(0,1fr)}
+ main{padding:1.5rem 2rem}
+}
+@media (min-width:1280px){
+ .layout{grid-template-columns:300px minmax(0,1fr)}
+ .wrap{max-width:860px}
+ body{font-size:17px}
+}
+@media (min-width:1536px){
+ .layout{grid-template-columns:340px minmax(0,1fr)}
+ .wrap{max-width:1000px}
+ body{font-size:18px}
+ h1{font-size:1.85rem}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <header>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="side">Menu</button>
+  <div class="brand">DevForge</div>
+  <nav class="tabs" aria-label="Views">
+   <button data-view="study">Study</button>
+   <button data-view="practice">Practice</button>
+   <button data-view="interview">Interview</button>
+   <button data-view="roadmap">Roadmap</button>
+  </nav>
+  <div class="status">
+   <div class="meter"><div id="bar"></div></div>
+   <span id="pc" class="mono"></span>
+   <span id="sync" class="mu xs">Local only</span>
+  </div>
+ </header>
+ <div class="layout">
+  <aside id="side" aria-label="Challenges"></aside>
+  <main id="main"></main>
+ </div>
+</div>
+
+<script>
+const LV=['Foundations','Strings & Arrays','Objects & Functions','Async & Modern JS','Algorithms I (Easy)','Algorithms II (Mediums)','Think Outside the Box','Core JS Deep Dive'];
+const ORD=[0,1,7,2,3,4,5,6];
+
+const R=[
+['Web and dev basics','How the web works (DNS, HTTP, browser rendering), the terminal, an editor, file systems.','Deploy a one-page site by hand and explain every request it makes.','You can explain what happens between typing a URL and seeing the page.'],
+['HTML and CSS','Semantic HTML, forms, accessibility, flexbox, grid, responsive design.','A responsive multi-page site rebuilt from a screenshot, no frameworks.','You can lay out any design and pass a keyboard-only test.'],
+['JavaScript core','Everything in the Practice tab: values, functions, closures, async, classes, algorithms.','Solve every Practice challenge without hints, then redo three from a blank file.','You solve easy LeetCode problems in about 20 minutes and mediums with effort.','js'],
+['DOM, events and Web APIs','DOM updates, event delegation, fetch, JSON, localStorage, modules.','A todo app and a weather app that fetch live data, no framework.','You can explain bubbling versus capturing and handle loading and error states.'],
+['Git and GitHub','Commits, branches, merge versus rebase, conflicts, pull requests, code review.','Contribute a real pull request to an open-source project.','You can fix a messy history and resolve a conflict calmly.'],
+['TypeScript','Types, interfaces, generics, narrowing, utility types, strict mode.','Port an earlier project to strict TypeScript.','You can type a generic function and a reducer without using any.'],
+['React and Next.js','Components, state, effects, custom hooks, routing, data fetching, server components.','A multi-page app with protected routes and server-side data.','You can explain re-renders, keys, and when each Next.js rendering mode fits.'],
+['Node.js, Express and APIs','The event loop, streams, middleware, validation, error handling, REST design, status codes, pagination.','A REST API with middleware, logging and tests.','You can trace a request through middleware and name what blocks the event loop.'],
+['Databases: SQL, PostgreSQL, MongoDB','Keys, joins, indexes, transactions, normalization, EXPLAIN plans, document modelling.','The same app modelled in PostgreSQL and MongoDB, with a written comparison.','You can read an EXPLAIN plan and say when you would pick each database.'],
+['Auth, security and testing','Sessions versus JWT, OAuth, hashing, CORS, OWASP top 10, unit and integration tests.','Add login, roles and rate limiting to your API, with tests.','You can explain how you would stop XSS, CSRF and SQL injection, and write the failing test first.'],
+['CI/CD, Docker and deployment','GitHub Actions, Docker, secrets, environment config, logs, rollbacks.','Ship a project with a pipeline that tests, builds and deploys on every merge.','You can deploy from scratch and explain how you would roll back.'],
+['Capstone and interview prep','DSA patterns, basic system design, behavioral stories, a portfolio.','A production-quality full-stack app, plus three timed mock interviews.','You can design a URL shortener on a whiteboard and walk through your capstone end to end.']
+];
+
+const C=[
+{l:0,id:'sum',t:'Add two numbers',d:'Write sum(a, b) that returns a + b.',s:'function sum(a, b) {\n  \n}',h:'Use return.',x:[['sum(1,2)',3],['sum(-5,5)',0],['sum(0.5,0.25)',0.75]]},
+{l:0,id:'even',t:'Even or odd',d:'Write isEven(n) returning true for even integers, including negatives.',s:'function isEven(n) {\n  \n}',h:'Use the remainder operator. Note that -3 % 2 is -1 in JavaScript.',x:[['isEven(4)',true],['isEven(7)',false],['isEven(0)',true],['isEven(-2)',true]]},
+{l:0,id:'fizz',t:'FizzBuzz',d:'Write fizzBuzz(n) returning an array for 1..n: "Fizz" for multiples of 3, "Buzz" for 5, "FizzBuzz" for both, otherwise the number.',s:'function fizzBuzz(n) {\n  \n}',h:'Check the "both" case first.',x:[['fizzBuzz(5)',[1,2,'Fizz',4,'Buzz']],['fizzBuzz(15).pop()','FizzBuzz'],['fizzBuzz(0)',[]]]},
+{l:1,id:'rev',t:'Reverse a string',d:'Write reverseString(s).',s:'function reverseString(s) {\n  \n}',h:'split, reverse, join.',x:[['reverseString("hello")','olleh'],['reverseString("")',''],['reverseString("a")','a']]},
+{l:1,id:'pal',t:'Palindrome',d:'Write isPalindrome(s). Ignore case and non-alphanumeric characters.',s:'function isPalindrome(s) {\n  \n}',h:'Clean the string with a regex first: /[^a-z0-9]/g after lowercasing.',x:[['isPalindrome("A man, a plan, a canal: Panama")',true],['isPalindrome("race a car")',false],['isPalindrome("")',true]]},
+{l:1,id:'uniq',t:'Unique values',d:'Write uniqueValues(arr) removing duplicates and keeping first-seen order.',s:'function uniqueValues(arr) {\n  \n}',h:'A Set remembers what you have seen.',x:[['uniqueValues([1,2,2,3,1])',[1,2,3]],['uniqueValues([])',[]],['uniqueValues(["a","b","a"])',["a","b"]]]},
+{l:7,id:'destr',t:'Destructuring with defaults',d:'Write summarize(user) returning {name, city, tagCount}. city is "Unknown" when address or city is missing; tagCount is 0 when there are no tags.',s:'function summarize(user) {\n  \n}',h:'Use destructuring defaults in the parameter, and a nested default object for address.',x:[['summarize({name:"Ann"})',{name:'Ann',city:'Unknown',tagCount:0}],['summarize({name:"Bo",tags:["a","b"],address:{city:"Oslo"}})',{name:'Bo',city:'Oslo',tagCount:2}]]},
+{l:7,id:'json',t:'Safe JSON parse',d:'Write safeParse(text): return {ok:true,value} for valid JSON, or {ok:false,error:"Invalid JSON"} otherwise. It must never throw.',s:'function safeParse(text) {\n  \n}',h:'JSON.parse throws on bad input. Wrap it in try/catch.',x:[[`safeParse('{"a":1}')`,{ok:true,value:{a:1}}],[`safeParse('{bad')`,{ok:false,error:'Invalid JSON'}],[`safeParse('[1,2]')`,{ok:true,value:[1,2]}]]},
+{l:7,id:'slug',t:'Slugify with regex',d:'Write slugify(title): lowercase it, replace each run of non-alphanumeric characters with one "-", and trim "-" from both ends.',s:'function slugify(title) {\n  \n}',h:'replace(/[^a-z0-9]+/g, "-") after lowercasing, then strip leading and trailing dashes.',x:[['slugify("Hello, World!  Again")','hello-world-again'],['slugify("  --Node.js 101--  ")','node-js-101'],['slugify("")','']]},
+{l:2,id:'wc',t:'Word frequency',d:'Write countWords(str) returning an object of lowercase word to count. Words are separated by spaces.',s:'function countWords(str) {\n  \n}',h:'obj[w] = (obj[w] || 0) + 1',x:[['countWords("a b a")',{a:2,b:1}],['countWords("Hi hi HI")',{hi:3}]]},
+{l:2,id:'flat',t:'Deep flatten',d:'Write flatten(arr) that flattens arbitrarily nested arrays without calling .flat().',s:'function flatten(arr) {\n  \n}',h:'Recurse on items where Array.isArray is true.',x:[['flatten([1,[2,[3,[4]]]])',[1,2,3,4]],['flatten([])',[]],['flatten([[],[[]]])',[]]]},
+{l:2,id:'cnt',t:'Closure counter',d:'Write makeCounter() returning a function that returns 1, 2, 3 on each call. Two counters must be independent.',s:'function makeCounter() {\n  \n}',h:'Keep the count in a variable declared inside makeCounter.',x:[['(()=>{const c=makeCounter();c();c();return c()})()',3],['(()=>{const a=makeCounter(),b=makeCounter();a();a();return b()})()',1]]},
+{l:3,id:'dly',t:'Delay',d:'Write delay(ms, value) returning a Promise that resolves with value after ms milliseconds.',s:'function delay(ms, value) {\n  \n}',h:'return new Promise(resolve => setTimeout(...))',x:[[`await delay(10,"hi")`,'hi'],['await delay(0,42)',42]]},
+{l:3,id:'pall',t:'Build Promise.all',d:'Write promiseAll(promises) that behaves like Promise.all: results in input order, rejects on the first rejection. Do not call Promise.all.',s:'function promiseAll(promises) {\n  \n}',h:'Store each result at its index and count completions.',x:[[`await promiseAll([Promise.resolve(1),Promise.resolve(3)])`,[1,3]],['await promiseAll([])',[]],[`await promiseAll([Promise.resolve(1),Promise.reject("boom")]).catch(e=>e)`,'boom']]},
+{l:4,id:'two',t:'Two Sum',d:'Given nums and target, return the indices [i, j] (i < j) of the two numbers that add up to target. Exactly one solution exists. Aim for O(n).',s:'function twoSum(nums, target) {\n  \n}',h:'Map of value to index; look up target minus the current number.',x:[['twoSum([2,7,11,15],9)',[0,1]],['twoSum([3,2,4],6)',[1,2]],['twoSum([3,3],6)',[0,1]]]},
+{l:4,id:'par',t:'Valid Parentheses',d:'Write isValid(s) for strings of ()[]{} that are correctly nested and closed.',s:'function isValid(s) {\n  \n}',h:'Use a stack of openers.',x:[['isValid("()[]{}")',true],['isValid("(]")',false],['isValid("([)]")',false],['isValid("{[]}")',true],['isValid("(")',false]]},
+{l:4,id:'bin',t:'Binary Search',d:'Write binarySearch(sorted, target) returning the index or -1, in O(log n).',s:'function binarySearch(sorted, target) {\n  \n}',h:'Keep lo and hi; test the middle each step and move one bound past it.',x:[['binarySearch([1,3,5,7,9],7)',3],['binarySearch([1,3,5,7,9],4)',-1],['binarySearch([],1)',-1],['binarySearch([5],5)',0]]},
+{l:5,id:'kad',t:'Maximum Subarray',d:'Write maxSubarray(nums): the largest sum of any contiguous subarray. Aim for O(n) (Kadane).',s:'function maxSubarray(nums) {\n  \n}',h:'At each item, best ending here = max(item, previous best + item).',x:[['maxSubarray([-2,1,-3,4,-1,2,1,-5,4])',6],['maxSubarray([1])',1],['maxSubarray([-3,-1,-2])',-1]]},
+{l:5,id:'lru',t:'LRU Cache',d:'Implement class LRUCache(capacity) with get(key), which returns -1 if missing, and put(key, value). Evict the least recently used entry when over capacity. Both should be O(1).',s:'class LRUCache {\n  constructor(capacity) {\n    \n  }\n  get(key) {\n    \n  }\n  put(key, value) {\n    \n  }\n}',h:'A Map keeps insertion order. Delete and re-set a key to mark it recent; the first key is the oldest.',x:[[`(()=>{const c=new LRUCache(2);c.put(1,1);c.put(2,2);c.get(1);c.put(3,3);return [c.get(2),c.get(1),c.get(3)]})()`,[-1,1,3]]]},
+{l:6,id:'p2',t:'Power of two, no loops',d:'Write isPowerOfTwo(n) for integers up to 2**30. No loops, no recursion, no division, and Math is disabled. Think in binary.',b:['Math'],s:'function isPowerOfTwo(n) {\n  \n}',h:'A power of two has exactly one 1-bit. What does n & (n - 1) do to it?',x:[['isPowerOfTwo(1)',true],['isPowerOfTwo(1024)',true],['isPowerOfTwo(1536)',false],['isPowerOfTwo(0)',false],['isPowerOfTwo(-8)',false],['isPowerOfTwo(2**30)',true]]},
+{l:6,id:'deq',t:'Deep equal',d:'Write deepEqual(a, b) for primitives, arrays and plain objects, nested. NaN equals NaN, [] is not {}, key order does not matter. JSON is disabled.',b:['JSON'],s:'function deepEqual(a, b) {\n  \n}',h:'Object.is for primitives; for objects compare key counts, then recurse on each key.',x:[['deepEqual({a:[1,{b:2}]},{a:[1,{b:2}]})',true],['deepEqual({a:1,b:2},{b:2,a:1})',true],['deepEqual([],{})',false],['deepEqual(NaN,NaN)',true],['deepEqual([1,2],[1,2,3])',false]]},
+{l:6,id:'rain',t:'Trapping rain water',d:'Given bar heights, return how many units of water are trapped after rain. O(n) time, O(1) extra space.',s:'function trap(height) {\n  \n}',h:'Water above a bar is limited by the shorter of the tallest bars on each side. Try two pointers.',x:[['trap([0,1,0,2,1,0,1,3,2,1,2,1])',6],['trap([4,2,0,3,2,5])',9],['trap([])',0],['trap([3,3])',0]]}
+];
+
+const LS={
+0:{p:[['Values and types','Use const by default and let when a value must change. Always compare with ===, because == converts types behind your back. Floats are imprecise: 0.1 + 0.2 is not 0.3.',`const n = 7;\nlet total = 0;\ntotal = total + n;\nconsole.log(typeof "hi", 5 === "5", 10 % 3);`],['Decisions and loops','if / else if runs the first branch whose test is true, so test the most specific condition first. The remainder a % b === 0 means a is divisible by b.']],
+ q:[['What does -3 % 2 give, and what should an odd test use?','It gives -1, because the sign follows the left number. Test evenness with n % 2 === 0 instead of comparing to 1.'],['What does a counted loop build when n is 0?','Nothing runs, so the result stays empty. Always check the zero and empty cases.']]},
+1:{p:[['Strings and regex','Strings are immutable; methods return new strings. The regex /[aeiou]/gi matches any vowel in any case. With the g flag, match() returns null when nothing matches, so guard it with || [].'],['map, filter, reduce','map transforms every item, filter keeps items that pass, reduce folds them into one value. Always pass an initial value to reduce. Use [...arr] before reverse() or sort(), since both mutate.']],
+ q:[['Why does [].reduce((a, b) => a + b) throw?','With no initial value, reduce starts from the first item, and an empty array has none. Pass 0 as the second argument.'],['Why can "hello".match(/z/g).length crash?','No match returns null, and null.length throws. Use (str.match(re) || []).length.']]},
+7:{p:[['Destructuring and template literals','Backticks with ${expr} build strings. const {a, b = 5} = obj sets a default. A nested pattern needs its own default, as in {address: {city = "?"} = {}}.'],['Classes, this and errors','In a normal function, this depends on the call site. call and apply set this now; bind returns a new function. Arrow functions take this from where they are written. Custom errors extend Error, call super(message), and set this.name.'],['The event loop','Synchronous code runs first, then the microtask queue (promise callbacks and code after await) drains, then one timer runs, and the cycle repeats. An async function runs synchronously until its first await.']],
+ q:[['Why does const f = obj.method; f() lose this?','Nothing sits before the dot, so this is not obj. Fix it with f.call(obj) or obj.method.bind(obj).'],['Which prints first: a promise callback or a 0 ms timer?','The promise callback. Microtasks always run before the next timer.']]},
+2:{p:[['Objects as dictionaries','Use an object as a lookup table. The counting idiom is counts[w] = (counts[w] || 0) + 1. Useful: Object.keys, Object.values, Object.entries and the in operator.'],['Closures and recursion','A function remembers the variables from where it was created. Each call of a factory gets fresh variables, so counters stay independent. Recursion needs a base case; Array.isArray tells you when to dive deeper.']],
+ q:[['Why do two counters from one factory stay independent?','Each factory call creates a new scope with its own variable, and each returned function closes over its own scope.'],['What does a for loop with var and setTimeout print?','3, 3, 3, because var is shared and the timers run after the loop. With let, each iteration gets its own i.']]},
+3:{p:[['Promises and async/await','A promise is pending, then fulfilled or rejected. await pauses only the current async function and unwraps the value; a rejection becomes a thrown error, so use try/catch.'],['Sequential versus parallel','await inside a for loop runs one task at a time. To run tasks together, create all the promises first, then await them together. Promise.all keeps input order and rejects on the first failure.']],
+ q:[['How do you run five requests at once?','Map the URLs to promises first, then await Promise.all(promises). Awaiting inside the loop runs them one after another.'],['Why store results by index when rebuilding Promise.all?','Promises finish in any order. Index storage keeps input order, and a counter tells you when all are done.']]},
+4:{p:[['Big-O and hash maps','Count how work grows with n: one loop is O(n), a loop inside a loop is O(n²), halving each step is O(log n). For "have I seen this?" questions, store items in a Map or Set during one scan.'],['Stacks and binary search','A stack (push and pop) handles the most recent unfinished thing first, such as matching brackets. Binary search needs sorted data, two bounds, and a bound moved past the middle each step, or the loop may never end.']],
+ q:[['In two-sum, what does the map store and what do you look up?','It stores each number with its index. For each number, look up the complement, checking before inserting so a number is never paired with itself.'],['For "([)]", what is on top of the stack when ) arrives?','[ is on top, which is not the partner of ), so the string is invalid even though the counts match.']]},
+5:{p:[['State and sweeps','For best-value problems, walk left to right and keep a little state. For maximum subarray, ask at each item whether to extend the run or start fresh.'],['Sliding windows and LRU','Keep a window [left, right]. When a rule breaks, move left forward until the window is valid. A Map of last-seen indices can jump left, but only for indices inside the window. For LRU, a Map gives insertion order: delete and re-set to mark recent.']],
+ q:[['Why must maximum subarray not start best at 0 for [-3, -1, -2]?','The right answer is -1, but 0 would always win. Start from the first element.'],['Why check that a remembered index is at or after left?','An older occurrence outside the window no longer breaks the rule.']]},
+6:{p:[['Read the constraints as hints','When a challenge bans a tool, it is asking what else describes the problem. Look at the data at a lower level: bits, characters, or operations that undo themselves.'],['Bits and carries','& keeps bits set in both numbers, | in either, ^ where they differ. x ^ x is 0 and x ^ 0 is x. For huge numbers, add digit by digit from the right, carrying 1 when a sum passes 9.']],
+ q:[['What is 4 ^ 1 ^ 2 ^ 1 ^ 2, and why?','4. Pairs cancel because x ^ x is 0, and order does not matter, so the one unpaired value survives.'],['Why is the water problem safe to process from the smaller wall?','The smaller side is the limiting wall. The taller side cannot change the water level there.']]}
+};
+
+// Quiz items: [question, options, correctIndex, explanation]
+const QZ={
+0:[['What does typeof null return?',['"null"','"object"','"undefined"','"function"'],1,'It is a long-standing quirk. null is a primitive, but typeof reports "object".'],
+['Which comparison is the safe default?',['==','===','Object.is only','loose equality'],1,'=== compares type and value with no conversion.'],
+['What does 0.1 + 0.2 === 0.3 evaluate to?',['true','false','It depends on the browser','It throws'],1,'Binary floating point cannot store 0.1 or 0.2 exactly.']],
+1:[['What does "abc".split("").reverse().join("") return?',['"cba"','"abc"','["c","b","a"]','undefined'],0,'split makes an array of characters, reverse flips it, and join rejoins them.'],
+['Which method changes the original array?',['map','filter','sort','slice'],2,'sort mutates, like reverse and push. The others return new arrays.'],
+['What does [10, 9, 1].sort() give?',['[1, 9, 10]','[1, 10, 9]','[10, 9, 1]','[9, 10, 1]'],1,'The default sort compares as strings, so "10" comes before "9".']],
+7:[['What does const {a = 5} = {a: undefined} give for a?',['undefined','5','null','An error'],1,'Defaults apply when the value is undefined.'],
+['Why wrap JSON.parse in try/catch?',['It is async','It throws on invalid text','It mutates the input','It returns undefined'],1,'Malformed JSON throws a SyntaxError.'],
+['Which runs first?',['A setTimeout callback','A promise then callback','They run together','Neither runs'],1,'Microtasks drain before the next timer callback.']],
+2:[['What does a closure capture?',['A copy of all globals','The variables of the scope where it was created','Only its arguments','Nothing'],1,'A function keeps references to the scope it was created in.'],
+['With for (var i = 0; i < 3; i++) setTimeout(() => console.log(i)), what prints?',['0 1 2','3 3 3','undefined three times','An error'],1,'var is shared, and the timers run after i reaches 3. let gives each iteration its own i.'],
+['Which idiom counts occurrences in an object?',['obj[w] = obj[w] + 1','obj[w] = (obj[w] || 0) + 1','obj.push(w)','It needs a Map'],1,'The || 0 handles the first time a key is seen, when it is undefined.']],
+3:[['What does await do?',['Blocks the whole program','Pauses only the current async function','Starts a new thread','Cancels the promise'],1,'Other code keeps running while that function waits.'],
+['Which approach runs requests in parallel?',['await inside a for loop','Create all promises first, then Promise.all','forEach with await','Sequential fetch calls'],1,'Starting every promise before awaiting lets them overlap.'],
+['What does Promise.all reject with?',['All errors together','The first rejection','undefined','Nothing; it never rejects'],1,'It rejects as soon as any input rejects.']],
+4:[['Average complexity of a hash map lookup?',['O(n)','O(log n)','O(1)','O(n²)'],2,'Hash lookups are constant time on average.'],
+['Which structure suits matching brackets?',['Queue','Stack','Set','Heap'],1,'The most recent opener must match first, which is last in, first out.'],
+['What does binary search require?',['Unsorted data','Sorted data','A Map','Recursion'],1,'Halving the range only works when the order is known.']],
+5:[['What does Kadane track at each step?',['The total of all items','The best sum ending at this item','The minimum value','A count of items'],1,'At each item, extend the current run or start fresh.'],
+['Why is a Map useful for LRU?',['It sorts keys','Delete and re-set moves a key to the end, so the first key is the oldest','It stores values as arrays','It is faster than an array for every operation'],1,'Insertion order makes the least recently used key easy to find.'],
+['Why start best at the first element for an all-negative array?',['It is faster','Starting at 0 would wrongly win','Arrays must start at 1','It is not required'],1,'With all negatives, the answer is the least negative element.']],
+6:[['What is 6 & 5?',['0','4','5','1'],1,'110 AND 101 is 100, which is 4.'],
+['Why does XOR find the one unpaired value?',['x ^ x equals 1','Pairs cancel to 0, and order does not matter','It only works for primes','It only works on sorted data'],1,'Each pair cancels, leaving the single value.'],
+['Why does n & (n - 1) help detect powers of two?',['It counts bits','It clears the lowest set bit, leaving 0 for a power of two','It doubles n','It sorts the bits'],1,'A power of two has exactly one bit set, so clearing it leaves zero.']]
+};
+// Mock interview prompts: p = prompt, g = what a strong answer covers
+const MK={
+0:{p:'Explain the difference between == and === and when you would use each.',g:'Coercion, comparing type and value, default to ===, and the x == null idiom as the one accepted exception.'},
+1:{p:'Given a sentence, return its most common word. Walk through your approach and complexity.',g:'Normalize case and punctuation, count with an object or Map, handle ties, and state O(n) time.'},
+7:{p:'Explain the event loop, then predict the output order of a mixed sync, promise and timer snippet.',g:'Synchronous code first, then the microtask queue, then timers. Async functions run until their first await.'},
+2:{p:'Write memoize(fn) and explain how closures make it work.',g:'A Map inside the closure caches results, keyed by serialized arguments. Mention limits such as memory growth.'},
+3:{p:'Fetch 50 URLs with at most 5 in flight. Describe your approach.',g:'A worker pool or promisePool, results kept in order, per-task error handling, and a note on retries.'},
+4:{p:'Find two numbers in a sorted array that sum to a target. Talk through the approach and its complexity.',g:'Two pointers in O(n) time and O(1) space. Mention the Map approach for unsorted input.'},
+5:{p:'Merge overlapping intervals and discuss edge cases such as touching ranges.',g:'Sort by start, compare with the last merged end, decide explicitly on touching ranges, and state O(n log n).'},
+6:{p:'Detect a power of two without loops or Math.',g:'n > 0 and (n & (n - 1)) === 0. Mention the 32-bit limits of bitwise operators.'}
+};
+
+const TRACKS=['All','JavaScript','React','Node & APIs','SQL','System design','Behavioral'];
+const LENS={General:'Expect a mix of JavaScript fundamentals, framework questions, a short coding exercise, and a walkthrough of a project you built.',
+Toptal:'Expect a live coding session, a deep dive into the stack you claim, and a communication check. Depth beats breadth: be ready to defend tradeoffs in your own projects.',
+Arc:'Remote and async-heavy. Expect a take-home or pair-programming task, system design, and questions about how you work with a distributed team. Clear written reasoning counts.'};
+const IV=[
+['JavaScript','closure','What is a closure, and where would you use one?','A function that keeps access to variables from the scope where it was created, even after the outer function returns. Use it for private state, factories and memoization.'],
+['JavaScript','loop','Explain the event loop order.','Run synchronous code, drain the microtask queue (promise callbacks and code after await), run one timer, then repeat. Long synchronous work blocks everything else.'],
+['JavaScript','this','How is this determined?','For normal functions, by the call site: method call, plain call, call/apply/bind, or new. Arrow functions take this lexically from where they are written.'],
+['JavaScript','eq','When does == cause problems?','It converts types before comparing, so [] == false is true. Use === by default and handle null and undefined explicitly.'],
+['JavaScript','pall','Promise.all vs allSettled vs race vs any?','all resolves with every result or rejects on the first failure. allSettled waits and reports each outcome. race takes the first to settle. any takes the first success and rejects with AggregateError if all fail.'],
+['React','rerender','Why does a component re-render, and how do you limit it?','It re-renders when its state changes, its parent re-renders, or its context value changes. Keep state close to where it is used, pass children instead of recreating elements, and memoize only where profiling shows a cost.'],
+['React','keys','Why do list keys matter?','Keys let React match elements across renders. Index keys break when items are reordered or removed, so state sticks to the wrong row.'],
+['React','effect','When is useEffect the wrong tool?','For derived values (compute them during render), and for responses to user events (do the work in the handler). When you do use it, return cleanup and guard fetches against races.'],
+['React','ssr','How do you choose static, server or client rendering in Next.js?','Static for content that rarely changes, server rendering for per-request or personalized data, and client rendering for interactive, user-only state. Server components keep secrets and heavy code off the client.'],
+['Node & APIs','block','What blocks the Node event loop, and how do you fix it?','Heavy CPU work, large synchronous JSON parsing, synchronous fs calls, or tight loops. Use async APIs, stream large data, and move CPU work to worker threads or a queue.'],
+['Node & APIs','auth','Sessions or JWTs?','Sessions keep state on the server and can be revoked at once. JWTs are stateless and scale easily but are hard to revoke before expiry. Prefer httpOnly cookies, short lifetimes, and refresh tokens.'],
+['Node & APIs','idem','What is idempotency, and why does it matter?','Repeating a request has the same effect as doing it once. PUT and DELETE should be idempotent; payment POSTs need an idempotency key so retries do not double-charge.'],
+['SQL','index','When does an index help, and when does it hurt?','It speeds reads on columns used in WHERE, JOIN and ORDER BY, but slows writes and uses storage. Check EXPLAIN before adding one.'],
+['SQL','n1','What is the N+1 query problem?','Fetching a list, then running one query per item. Fix it with a JOIN, an IN query, or a batching loader.'],
+['System design','short','Design a URL shortener.','Clarify scale and the read-to-write ratio. Generate unique short codes, store the mapping with an index on the code, cache hot links, and treat analytics as asynchronous events. Name the tradeoffs out loud.'],
+['System design','method','How do you approach an open-ended design question?','Clarify requirements, sketch the core components and data flow, estimate scale, deep-dive the riskiest part, then state tradeoffs and failure modes.'],
+['Behavioral','story','Tell me about a project you are proud of.','Give the context, your specific role, one decision and why you made it, the result with a number, and what you would change. Keep it under two minutes.']
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+const cur=()=>C.find(x=>x.id===st.cur)||C[0];
+
+let st={solved:{},code:{},cur:C[0].id,stg:{},iv:{},view:'practice',lesson:0,track:'All',lens:'General',sub:{},qa:{},mr:{},mock:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem('devforge-js')||'{}'))}catch(_){}
+let remote=null,syncTO;
+const badge=t=>{const b=$('sync');if(b)b.textContent=t};
+function push(){clearTimeout(syncTO);syncTO=setTimeout(async()=>{if(!remote)return;try{await remote.set({solved:st.solved,code:st.code,stg:st.stg,iv:st.iv});badge('Synced to your account')}catch(_){badge('Sync failed, saved locally')}},1200)}
+const save=()=>{try{localStorage.setItem('devforge-js',JSON.stringify(st))}catch(_){}push()};
+async function initSync(){
+  try{
+    if(!window.claude)return;
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    const uid=db&&user?await user.id():null;
+    if(!uid)return badge('Local only. Sign in to sync');
+    const ref=db.doc('data/users/'+uid+'/progress');
+    const snap=await ref.get();
+    if(snap.exists){const r=snap.data()||{};['solved','code','stg','iv'].forEach(k=>st[k]=Object.assign({},r[k]||{},st[k]||{}))}
+    remote=ref;badge('Synced to your account');save();render();
+  }catch(_){badge('Local only')}
+}
+
+function side(){
+  const n=Object.keys(st.solved).filter(k=>st.solved[k]).length;
+  let h='<div class="sideh">JavaScript practice</div>';
+  ORD.forEach(l=>{const it=C.filter(c=>c.l===l),d=it.filter(c=>st.solved[c.id]).length;
+    h+=`<div class="grp">${LV[l]} <span class="mono">${d}/${it.length}</span></div>`;
+    it.forEach(c=>h+=`<button class="it ${c.id===st.cur?'on':''}" data-id="${c.id}">${st.solved[c.id]?'<span class="ok">✓</span>':'<span class="mu">○</span>'} ${esc(c.t)}</button>`)});
+  h+='<div class="grp">Roadmap-only tracks</div>'+['React and Next.js','SQL and PostgreSQL','System design','NestJS and Testing'].map(t=>`<div class="it lock"><span class="mu">🔒</span> ${t}</div>`).join('');
+  $('side').innerHTML=h;
+  $('bar').style.width=(n/C.length*100)+'%';$('pc').textContent=n+'/'+C.length;
+}
+
+function viewPractice(){
+  const c=cur(),i=C.indexOf(c);
+  return `<div class="wrap">
+   <div class="mu sm">${LV[c.l]} · <button class="link" data-act="study" data-l="${c.l}">Study this level</button></div>
+   <h1>${esc(c.t)} ${st.solved[c.id]?'<span class="ok sm">✓ solved</span>':''}</h1>
+   <p class="lead">${esc(c.d)}</p>
+   <textarea id="ed" class="ed" spellcheck="false" wrap="off" aria-label="Code editor">${esc(st.code[c.id]??c.s)}</textarea>
+   <div class="bar">
+    <button class="btn" data-act="run">Run tests</button>
+    <span class="mu xs">Ctrl/⌘+Enter</span>
+    <button class="btn2" data-act="hint">Hint</button>
+    <button class="btn2" data-act="reset">Reset</button>
+    <span class="grow"></span>
+    <button class="btn2" data-act="prev" ${i?'':'disabled'}>Previous</button>
+    <button class="btn2" data-act="next" ${i<C.length-1?'':'disabled'}>Next</button>
+   </div>
+   <div id="hint" class="mu hidden"></div>
+   <div id="out" aria-live="polite"></div></div>`;
+}
+
+function secBody(l){
+  const s=LS[l],tab=st.sub[l]||'lesson';
+  const tabs=`<div class="subtabs" role="group" aria-label="Section parts">${[['lesson','Lesson'],['quiz','Quiz'],['mock','Mock interview']].map(([k,n])=>`<button aria-pressed="${tab===k}" data-sub="${k}" data-l="${l}">${n}</button>`).join('')}</div>`;
+  let body='';
+  if(tab==='lesson'){
+    body=s.p.map(([t,x,code])=>`<h3>${esc(t)}</h3><p>${fmt(x)}</p>${code?`<pre>${esc(code)}</pre>`:''}`).join('')+
+      `<h3>Think it through</h3>`+s.q.map(([q,a])=>`<details class="q"><summary>${fmt(q)}</summary><p class="mu">${fmt(a)}</p></details>`).join('')+
+      `<p><button class="btn" data-act="practice" data-l="${l}">Practice this level</button></p>`;
+  }else if(tab==='quiz'){
+    const qs=QZ[l]||[];
+    const score=qs.filter((q,i)=>st.qa[l+'-'+i]===q[2]).length;
+    body=`<p class="mu sm">Score ${score}/${qs.length}</p>`+qs.map((q,i)=>{const a=st.qa[l+'-'+i];
+      return `<div class="card"><p><b>${i+1}.</b> ${fmt(q[0])}</p>`+
+        q[1].map((o,j)=>`<button class="opt ${a===undefined?'':j===q[2]?'right':a===j?'wrong':''}" data-qa="${l}-${i}-${j}" ${a===undefined?'':'disabled'}>${fmt(o)}</button>`).join('')+
+        (a===undefined?'':`<p class="why">${a===q[2]?'Correct. ':'Not quite. '}${fmt(q[3])}</p>`)+`</div>`;}).join('')+
+      `<button class="btn2" data-act="qretry" data-l="${l}">Retry quiz</button>`;
+  }else{
+    const m=MK[l]||{p:'',g:''};
+    body=`<h3>Prompt</h3><p>${fmt(m.p)}</p><p class="mu sm">Answer out loud or type notes, aiming for about five minutes.</p>
+      <textarea class="mockbox" data-mock="${l}" aria-label="Your answer" placeholder="Write your answer here">${esc(st.mock[l]||'')}</textarea>
+      <p><button class="btn2" data-act="reveal" data-l="${l}">${st.mr[l]?'Hide':'Show'} what a strong answer covers</button></p>
+      ${st.mr[l]?`<p class="lens">${fmt(m.g)}</p>`:''}`;
+  }
+  return tabs+body;
+}
+function viewStudy(){
+  return `<div class="wrap"><h1>Study guide</h1>
+  <p class="lead">Each section has a lesson, a quiz and a mock interview. Read, quiz yourself, then answer the mock as if it were real.</p>`+
+  ORD.map(l=>`<details class="card" data-lvl="${l}" ${st.lesson===l?'open':''}>
+   <summary>${LV[l]} <span class="mono sm mu">${C.filter(c=>c.l===l&&st.solved[c.id]).length}/${C.filter(c=>c.l===l).length} solved</span></summary>
+   ${secBody(l)}</details>`).join('')+`</div>`;
+}
+
+function viewInterview(){
+  const items=IV.filter(x=>st.track==='All'||x[0]===st.track);
+  const done=items.filter(x=>st.iv[x[1]]).length;
+  return `<div class="wrap"><h1>Interview questions</h1>
+  <div class="chips" role="group" aria-label="Track">${TRACKS.map(t=>`<button class="chip" aria-pressed="${t===st.track}" data-track="${esc(t)}">${t}</button>`).join('')}</div>
+  <div class="chips" role="group" aria-label="Company style">${Object.keys(LENS).map(k=>`<button class="chip" aria-pressed="${k===st.lens}" data-lens="${k}">${k}</button>`).join('')}</div>
+  <p class="lens"><b>${st.lens}:</b> ${LENS[st.lens]}</p>
+  <p class="mu sm">${done} of ${items.length} marked as answered without notes.</p>
+  ${items.map(([t,id,q,a])=>`<details class="card"><summary>${esc(q)}<span class="tag">${t}</span></summary>
+   <p>${fmt(a)}</p>
+   <label class="chk"><input type="checkbox" data-iv="${id}" ${st.iv[id]?'checked':''}> I can answer this without notes</label></details>`).join('')}
+  </div>`;
+}
+
+function viewRoadmap(){
+  const nd=Object.values(st.stg).filter(Boolean).length;
+  const solved=C.filter(c=>st.solved[c.id]).length;
+  return `<div class="wrap"><h1>Full-stack roadmap</h1>
+  <p class="lead">Work top to bottom. Build each milestone yourself, with no tutorial to copy and no AI. A stage is done when you can pass its check from memory. ${nd} of ${R.length} stages marked complete.</p>`+
+  R.map((s,i)=>`<details class="card" ${st.lesson===i&&st.view==='roadmap'?'open':''}>
+   <summary>${st.stg[i]?'✓ ':''}${i+1}. ${esc(s[0])}${s[4]?` <span class="mono xs mu">${solved}/${C.length}</span>`:''}</summary>
+   <p><b>Learn:</b> ${esc(s[1])}</p>
+   <p><b>Build:</b> ${esc(s[2])}</p>
+   <p><b>Done when:</b> ${esc(s[3])}</p>
+   <div class="row">
+    <label class="chk"><input type="checkbox" data-stg="${i}" ${st.stg[i]?'checked':''}> Mark complete</label>
+    ${s[4]?`<button class="btn2" data-act="openPractice">Open practice</button>`:''}
+   </div></details>`).join('')+'</div>';
+}
+
+function render(){
+  side();
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===st.view)));
+  const v=st.view;
+  document.body.dataset.view=v;
+  $('main').innerHTML=v==='study'?viewStudy():v==='interview'?viewInterview():v==='roadmap'?viewRoadmap():viewPractice();
+  if(v==='practice'){
+    const ed=$('ed');
+    ed.oninput=()=>{st.code[cur().id]=ed.value;save()};
+    ed.onkeydown=e=>{
+      if(e.key==='Tab'){e.preventDefault();const s=ed.selectionStart;ed.setRangeText('  ',s,ed.selectionEnd,'end');ed.oninput()}
+      if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();go(cur())}
+    };
+  }
+  $('main').scrollTop=0;
+}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-id],[data-view],[data-act],[data-track],[data-lens],[data-sub],[data-qa]');
+  if(!el)return;
+  const d=el.dataset;
+  if(d.qa){const [l,i,j]=d.qa.split('-');const k=l+'-'+i;if(st.qa[k]===undefined)st.qa[k]=+j;save();render();return}
+  if(d.act==='run'){go(cur());return}
+  if(d.act==='hint'){const h=$('hint');if(h){h.textContent='Hint: '+cur().h;h.classList.remove('hidden')}return}
+  if(d.act==='prev'||d.act==='next'){const j=C.indexOf(cur())+(d.act==='next'?1:-1);if(C[j])st.cur=C[j].id}
+  else if(d.act==='reveal'){st.mr[d.l]=!st.mr[d.l]}
+  else if(d.act==='qretry'){Object.keys(st.qa).filter(k=>k.split('-')[0]===d.l).forEach(k=>delete st.qa[k])}
+  else if(d.sub){st.sub[d.l]=d.sub}
+  else if(d.act==='reset'){delete st.code[st.cur]}
+  else if(d.act==='study'){st.view='study';st.lesson=+d.l}
+  else if(d.act==='practice'){st.cur=C.find(c=>c.l===+d.l).id;st.view='practice'}
+  else if(d.act==='openPractice'){st.view='practice'}
+  else if(d.id){st.cur=d.id;st.view='practice';$('side').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
+  else if(d.view){st.view=d.view}
+  else if(d.track){st.track=d.track}
+  else if(d.lens){st.lens=d.lens}
+  save();render();
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.stg!==undefined){st.stg[t.dataset.stg]=t.checked?1:0;save()}
+  if(t.dataset.iv){st.iv[t.dataset.iv]=t.checked?1:0;save()}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.mock!==undefined){st.mock[t.dataset.mock]=t.value;save()}});
+document.addEventListener('toggle',e=>{const t=e.target;if(t.dataset&&t.dataset.lvl!==undefined&&t.open){st.lesson=+t.dataset.lvl;save()}},true);
+$('menu').onclick=()=>{const o=$('side').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(o))};
+
+function runner(code,tests,log,ban){
+  const AF=(async function(){}).constructor;
+  return (async()=>{
+    const out=[];
+    for(const [expr,exp] of tests){
+      try{
+        const fn=new AF('console',...ban,code+'\nreturn ('+expr+');');
+        const got=await Promise.race([
+          fn({log:(...a)=>log(a.map(v=>typeof v==='string'?v:JSON.stringify(v)).join(' '))},...ban.map(()=>undefined)),
+          new Promise((_,r)=>setTimeout(()=>r(new Error('Timed out after 2s')),2000))]);
+        out.push({expr,ok:JSON.stringify(got)===JSON.stringify(exp),got:JSON.stringify(got),exp:JSON.stringify(exp)});
+      }catch(err){out.push({expr,ok:false,err:String(err&&err.message||err)})}
+    }
+    return out;
+  })();
+}
+function execute(code,tests,ban){
+  return new Promise(res=>{
+    const logs=[];let done=false;
+    const fin=r=>{if(!done){done=true;res({...r,logs})}};
+    const direct=()=>runner(code,tests,l=>logs.push(l),ban).then(r=>fin({r}));
+    let w;
+    try{
+      const src='onmessage=async e=>{const L=[];const r=await ('+runner.toString()+')(e.data.code,e.data.tests,l=>L.push(l),e.data.ban);postMessage({r,L})}';
+      w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+    }catch(_){return direct()}
+    const kill=setTimeout(()=>{w.terminate();fin({fatal:'Stopped after 10 seconds. Possible infinite loop.'})},10000);
+    w.onmessage=e=>{clearTimeout(kill);w.terminate();logs.push(...e.data.L);fin({r:e.data.r})};
+    w.onerror=e=>{clearTimeout(kill);w.terminate();fin({fatal:e.message||'Runtime error'})};
+    w.postMessage({code,tests,ban});
+  });
+}
+
+async function go(c){
+  const ed=$('ed'),o=$('out'),b=document.querySelector('[data-act="run"]');
+  if(!ed||!o)return;
+  if(b){b.disabled=true;b.textContent='Running…'}
+  o.innerHTML='';
+  const res=await execute(ed.value,c.x,c.b||[]);
+  if(b){b.disabled=false;b.textContent='Run tests'}
+  let h='';
+  if(res.fatal)h=`<div class="er mono">${esc(res.fatal)}</div>`;
+  else{
+    const pass=res.r.filter(t=>t.ok).length,all=pass===res.r.length;
+    if(all&&!st.solved[c.id]){st.solved[c.id]=1;save();side()}
+    h=`<div class="verdict ${all?'ok':'er'}">${all?'All tests passed.':pass+' of '+res.r.length+' tests passed.'}</div>`+
+      res.r.map(t=>`<div class="case mono"><span class="${t.ok?'ok':'er'}">${t.ok?'PASS':'FAIL'}</span> ${esc(t.expr)}${t.ok?'':t.err?`<div class="er">${esc(t.err)}</div>`:`<div class="mu">expected ${esc(t.exp)}, got ${esc(t.got)}</div>`}</div>`).join('');
+    const i=C.indexOf(c);
+    if(all&&C[i+1])h+=`<p class="mu sm">Next up: ${esc(C[i+1].t)}.</p>`;
+  }
+  if(res.logs.length)h+=`<h3>Console</h3><pre>${esc(res.logs.join('\n'))}</pre>`;
+  o.innerHTML=h;
+}
+
+render();initSync();
+</script>
+</body>
+</html>
