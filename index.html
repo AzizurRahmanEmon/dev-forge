@@ -394,7 +394,7 @@ function render(){
 }
 
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-id],[data-view],[data-act],[data-track],[data-lens],[data-sub],[data-qa]');
+  const el=e.target.closest('[data-id],button[data-view],[data-act],[data-track],[data-lens],[data-sub],[data-qa]');
   if(!el)return;
   const d=el.dataset;
   if(d.qa){const [l,i,j]=d.qa.split('-');const k=l+'-'+i;if(st.qa[k]===undefined)st.qa[k]=+j;save();render();return}
